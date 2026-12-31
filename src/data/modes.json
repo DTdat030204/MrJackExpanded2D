@@ -1,0 +1,57 @@
+{
+  "modes": [
+    {
+      "id": "TwoPlayer_1v1",
+      "label": "2 Người: 1 Detective vs 1 Jack",
+      "description": "Luật chuẩn: 1 Thám tử truy bắt 1 Jack trong 8 lượt.",
+      "playerCount": 2,
+      "maxRounds": 8,
+      "cardsPerRound": 4,
+      "minCharacterPoolSize": 8,
+      "players": [
+        { "id": "det_1", "name": "Detective", "role": "Detective", "team": "detectives" },
+        { "id": "jack_1", "name": "Mr. Jack", "role": "Jack", "team": "jack_1" }
+      ],
+      "oddRoundOrder": ["det_1", "jack_1", "jack_1", "det_1"],
+      "evenRoundOrder": ["jack_1", "det_1", "det_1", "jack_1"],
+      "visibilityRule": "single_jack",
+      "accuseWinRule": "eliminate_all"
+    },
+    {
+      "id": "ThreePlayer_2Det_1Jack",
+      "label": "3 Người: 2 Detectives vs 1 Jack",
+      "description": "2 Thám tử cùng phe phối hợp truy bắt 1 Jack.",
+      "playerCount": 3,
+      "maxRounds": 8,
+      "cardsPerRound": 6,
+      "minCharacterPoolSize": 8,
+      "players": [
+        { "id": "det_1", "name": "Detective A", "role": "Detective", "team": "detectives" },
+        { "id": "det_2", "name": "Detective B", "role": "Detective", "team": "detectives" },
+        { "id": "jack_1", "name": "Mr. Jack", "role": "Jack", "team": "jack_1" }
+      ],
+      "oddRoundOrder": ["det_1", "jack_1", "det_2", "det_2", "jack_1", "det_1"],
+      "evenRoundOrder": ["jack_1", "det_2", "det_1", "det_1", "det_2", "jack_1"],
+      "visibilityRule": "single_jack",
+      "accuseWinRule": "eliminate_all"
+    },
+    {
+      "id": "ThreePlayer_2Jack_FFA_1Det",
+      "label": "3 Người: 2 Jacks (FFA) vs 1 Detective",
+      "description": "2 Jack khác phe cạnh tranh thoát thân; Jack nào thoát trước thắng ngay!",
+      "playerCount": 3,
+      "maxRounds": 9,
+      "cardsPerRound": 6,
+      "minCharacterPoolSize": 9,
+      "players": [
+        { "id": "det_1", "name": "Detective", "role": "Detective", "team": "detectives" },
+        { "id": "jack_1", "name": "Jack Alpha", "role": "Jack", "team": "jack_1" },
+        { "id": "jack_2", "name": "Jack Beta", "role": "Jack", "team": "jack_2" }
+      ],
+      "oddRoundOrder": ["det_1", "jack_1", "jack_2", "jack_2", "jack_1", "det_1"],
+      "evenRoundOrder": ["jack_1", "jack_2", "det_1", "det_1", "jack_2", "jack_1"],
+      "visibilityRule": "any_jack_exposed",
+      "accuseWinRule": "eliminate_all"
+    }
+  ]
+}
