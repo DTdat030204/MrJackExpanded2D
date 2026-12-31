@@ -2,11 +2,13 @@ import { coordKey, generateHexGrid } from './HexGrid';
 import type { MapSchema, MapState } from './types';
 
 export function loadMapState(schema: MapSchema): MapState {
-  if (!schema || typeof schema.hexRadius !== 'number' || schema.hexRadius < 1) {
-    throw new Error('Invalid map schema: hexRadius must be >= 1');
+  if (!schema || (!schema.customHexes?.length && (typeof schema.hexRadius !== 'number' || schema.hexRadius < 1))) {
+    throw new Error('Invalid map schema: provide customHexes or hexRadius >= 1');
   }
 
-  const allCoords = generateHexGrid(schema.hexRadius);
+  const allCoords = schema.customHexes?.length
+    ? schema.customHexes
+    : generateHexGrid(schema.hexRadius);
   const validHexKeys = new Set(allCoords.map(coordKey));
 
   const buildingKeys = new Set<string>();

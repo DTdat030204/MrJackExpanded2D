@@ -1,9 +1,19 @@
 import { describe, expect, it } from 'vitest';
 import mapJson from '../src/data/map_expanded.json';
+import classicMapJson from '../src/data/map_classic_2d.json';
 import { coordKey, findReachableHexes, loadMapState } from '../src/core';
 import type { MapSchema } from '../src/core';
 
 describe('Expanded HexGrid & MapLoader', () => {
+  it('loads classic 2D flat-top map matching the reference layout', () => {
+    const map = loadMapState(classicMapJson as MapSchema);
+    expect(map.schema.orientation).toBe('flat');
+    expect(map.validHexKeys.size).toBe(73);
+    expect(map.buildingKeys.size).toBe(14);
+    expect(map.gaslights).toHaveLength(8);
+    expect(map.manholes).toHaveLength(9);
+    expect(map.exits).toHaveLength(4);
+  });
   it('loads expanded radius-6 map with 127 hexes, 10 gaslights, 10 manholes, 8 exits', () => {
     const map = loadMapState(mapJson as MapSchema);
     expect(map.validHexKeys.size).toBe(127);

@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
-import mapJson from '../data/map_expanded.json';
+import mapClassicJson from '../data/map_classic_2d.json';
+import mapExpandedJson from '../data/map_expanded.json';
 import charsJson from '../data/characters.json';
 import modesJson from '../data/modes.json';
 import {
@@ -18,8 +19,11 @@ import { SidePanel } from './components/SidePanel';
 export function App() {
   const engine = useMemo(() => new GameEngine(), []);
   const modes = modesJson.modes as GameModeConfig[];
+  const maps = useMemo(
+    () => [mapClassicJson as MapSchema, mapExpandedJson as MapSchema],
+    []
+  );
   const characters = useMemo(() => loadCharacterDefinitions(charsJson), []);
-  const mapSchema = mapJson as MapSchema;
 
   const [gameState, setGameState] = useState<GameState | null>(null);
   const [, setVersion] = useState(0);
@@ -31,11 +35,12 @@ export function App() {
 
   const handleStartGame = (config: {
     mode: GameModeConfig;
+    map: MapSchema;
     selectedCharacterIds: string[];
   }) => {
     const initial = engine.createGame({
       mode: config.mode,
-      map: mapSchema,
+      map: config.map,
       characters,
       selectedCharacterIds: config.selectedCharacterIds,
     });
@@ -46,6 +51,7 @@ export function App() {
     return (
       <SetupScreen
         modes={modes}
+        maps={maps}
         characters={characters}
         onStartGame={handleStartGame}
       />

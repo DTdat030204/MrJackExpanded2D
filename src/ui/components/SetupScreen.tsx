@@ -1,23 +1,27 @@
 import { useState } from 'react';
-import type { CharacterDefinition, GameModeConfig } from '../../core';
+import type { CharacterDefinition, GameModeConfig, MapSchema } from '../../core';
 
 interface SetupScreenProps {
   modes: GameModeConfig[];
+  maps: MapSchema[];
   characters: CharacterDefinition[];
   onStartGame: (config: {
     mode: GameModeConfig;
+    map: MapSchema;
     selectedCharacterIds: string[];
   }) => void;
 }
 
-export function SetupScreen({ modes, characters, onStartGame }: SetupScreenProps) {
+export function SetupScreen({ modes, maps, characters, onStartGame }: SetupScreenProps) {
   const [selectedModeId, setSelectedModeId] = useState<string>(modes[0].id);
+  const [selectedMapId, setSelectedMapId] = useState<string>(maps[0].id);
   const [selectedCharIds, setSelectedCharIds] = useState<string[]>(
     characters.map((c) => c.id)
   );
   const [playerNames, setPlayerNames] = useState<Record<string, string>>({});
 
   const activeMode = modes.find((m) => m.id === selectedModeId) ?? modes[0];
+  const activeMap = maps.find((m) => m.id === selectedMapId) ?? maps[0];
   const canStart = selectedCharIds.length >= activeMode.minCharacterPoolSize;
 
   const toggleCharacter = (id: string) => {
@@ -37,6 +41,7 @@ export function SetupScreen({ modes, characters, onStartGame }: SetupScreenProps
     };
     onStartGame({
       mode: customizedMode,
+      map: activeMap,
       selectedCharacterIds: selectedCharIds,
     });
   };
@@ -49,6 +54,25 @@ export function SetupScreen({ modes, characters, onStartGame }: SetupScreenProps
       <p style={{ margin: '0 0 18px', color: '#94a3b8', fontSize: 14 }}>
         Chọn chế độ chơi, đặt tên phe và chọn pool nhân vật (dữ liệu nạp động từ JSON).
       </p>
+
+      <h3 style={{ margin: '0 0 8px', color: '#d4af37' }}>0. Bản đồ 2D</h3>
+      <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginBottom: 18 }}>
+        {maps.map((mp) => (
+          <button
+            key={mp.id}
+            type="button"
+            className={`mode-card ${mp.id === activeMap.id ? 'active' : ''}`}
+            onClick={() => setSelectedMapId(mp.id)}
+            style={{ minWidth: 240 }}
+          >
+            <div style={{ fontWeight: 700 }}>{mp.name}</div>
+            <div style={{ fontSize: 11, color: '#94a3b8', marginTop: 4 }}>
+              {mp.customHexes ? `${mp.customHexes.length} ô` : `Bán kính ${mp.hexRadius}`} •{' '}
+              {mp.gaslights.length} đèn • {mp.manholes.length} cống • {mp.exits.length} lối thoát
+            </div>
+          </button>
+        ))}
+      </div>
 
       <h3 style={{ margin: '0 0 8px', color: '#d4af37' }}>1. Chế độ chơi</h3>
       <div className="mode-cards">

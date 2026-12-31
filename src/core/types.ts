@@ -29,7 +29,9 @@ export interface ExitTile extends AxialCoord {
 export interface MapSchema {
   id: string;
   name: string;
+  orientation?: 'pointy' | 'flat';
   hexRadius: number;
+  customHexes?: AxialCoord[];
   bounds: {
     qMin: number;
     qMax: number;

@@ -41,7 +41,16 @@ export function generateHexGrid(radius: number): AxialCoord[] {
   return coords;
 }
 
-export function axialToPixel(c: AxialCoord, size: number): { x: number; y: number } {
+export function axialToPixel(
+  c: AxialCoord,
+  size: number,
+  orientation: 'pointy' | 'flat' = 'pointy'
+): { x: number; y: number } {
+  if (orientation === 'flat') {
+    const x = size * ((3 / 2) * c.q);
+    const y = size * ((Math.sqrt(3) / 2) * c.q + Math.sqrt(3) * c.r);
+    return { x, y };
+  }
   const x = size * (Math.sqrt(3) * c.q + (Math.sqrt(3) / 2) * c.r);
   const y = size * ((3 / 2) * c.r);
   return { x, y };
